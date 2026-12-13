@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Mohamed Ali — Portfolio</title>
+<meta name="description" content="Mohamed Ali — AI automation & web developer from Egypt. WhatsApp bots, business websites, and factory ERP systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --cream:#fffbe9; --cream2:#fdf3cf; --ink:#2c4a0d; --ink2:#476b1d;
+  --sky:#1b8fe6; --deep:#2e4d0d; --panel-blue:#a9d9ec; --panel-green:#abd08f;
+  --burgundy:#7d1f36; --yellow:#ffd23f; --orange:#ff8a3d;
+  --shadow:0 18px 44px rgba(28,60,10,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Archivo","IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--yellow);color:var(--ink)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px clamp(14px,4vw,44px);color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+header.solid{background:rgba(255,251,233,.92);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 6px 24px rgba(44,74,13,.12)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:78% 42%;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.brand .name{font-family:"Caveat",cursive;font-size:27px;font-weight:700;line-height:1;text-shadow:0 2px 10px rgba(0,60,20,.35)}
+header.solid .brand .name{text-shadow:none}
+nav{display:flex;align-items:center;gap:4px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;text-shadow:0 1px 8px rgba(0,60,20,.4)}
+header.solid nav a{text-shadow:none}
+nav a:hover,nav a.active{background:rgba(255,255,255,.25)}
+header.solid nav a:hover,header.solid nav a.active{background:rgba(44,74,13,.1)}
+.lang-btn{border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font-weight:700;min-height:38px;margin-inline-start:6px}
+.lang-btn:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+@media(max-width:640px){nav a{padding:10px 6px;font-size:13.5px}.brand .name{display:none}header{padding-inline:12px}.lang-btn{padding:6px 11px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--sky)}
+.hero .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:68% 50%;will-change:transform}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,60,10,.42),transparent 46%),linear-gradient(to bottom,rgba(10,70,140,.18),transparent 30%)}
+.hero-copy{position:absolute;inset-inline-start:clamp(16px,5vw,64px);bottom:clamp(74px,12vh,120px);z-index:3;color:#fff;max-width:min(640px,92vw)}
+.avail{display:inline-flex;align-items:center;gap:8px;background:rgba(255,251,233,.94);color:var(--ink);font-weight:700;font-size:13.5px;
+  padding:8px 14px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:16px}
+.avail .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{margin:0;font-size:clamp(52px,10.5vw,128px);font-weight:900;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;
+  text-shadow:0 6px 34px rgba(10,60,20,.45)}
+html[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.05}
+.hero .role{margin:14px 0 22px;font-size:clamp(17px,2.6vw,24px);font-weight:600;text-shadow:0 2px 14px rgba(10,60,20,.55);max-width:34ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;padding:14px 24px;border-radius:999px;
+  border:2.5px solid var(--ink);transition:transform .18s,box-shadow .18s;min-height:50px}
+.btn:hover{transform:translateY(-2px) rotate(-.5deg)}
+.btn-wa{background:#25d366;color:#07351a;box-shadow:0 8px 0 rgba(7,53,26,.85)}
+.btn-wa:hover{box-shadow:0 10px 0 rgba(7,53,26,.85)}
+.btn-ghost{background:rgba(255,251,233,.94);color:var(--ink);box-shadow:0 8px 0 rgba(44,74,13,.8)}
+.btn svg{width:20px;height:20px;flex:none}
+.scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-weight:700;letter-spacing:.34em;
+  font-size:13px;text-decoration:none;text-shadow:0 2px 10px rgba(0,50,20,.6);padding:10px 6px;animation:bob 2.2s ease-in-out infinite;white-space:nowrap}
+@keyframes bob{50%{transform:translate(-50%,7px)}}
+
+/* ---------- works intro / laptop ---------- */
+.works-intro{position:relative;min-height:100svh;overflow:hidden;background:var(--sky)}
+.works-intro .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.works-intro h2{position:absolute;top:clamp(76px,13vh,130px);inset-inline-start:clamp(16px,5vw,64px);z-index:3;margin:0;color:var(--cream);
+  font-size:clamp(54px,11vw,150px);font-weight:900;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 36px rgba(10,80,160,.35)}
+html[dir="rtl"] .works-intro h2{letter-spacing:0}
+.laptop-wrap{position:absolute;z-index:3;inset-inline-end:clamp(10px,9vw,150px);bottom:clamp(56px,10vh,96px);width:min(540px,86vw);perspective:1200px}
+.laptop{cursor:pointer;filter:drop-shadow(0 26px 26px rgba(20,70,10,.4))}
+.lid{transform-origin:50% 100%;transform:rotateX(-72deg);transition:transform 1.15s cubic-bezier(.22,1.2,.36,1);
+  background:#20242a;border-radius:16px 16px 4px 4px;padding:12px 12px 16px}
+.laptop.open .lid{transform:rotateX(0deg)}
+.screen{background:linear-gradient(160deg,#123524,#0b2417);border-radius:8px;aspect-ratio:16/10;overflow:hidden;position:relative;color:#eaffea}
+.screen .osbar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:700;letter-spacing:.08em}
+.screen .osbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57;display:block}
+.screen .osbar i:nth-child(2){background:#febc2e}.screen .osbar i:nth-child(3){background:#28c840}
+.screen .osbar span{margin-inline-start:6px;opacity:.85}
+.screen ul{list-style:none;margin:0;padding:14px;display:grid;gap:10px}
+.screen li a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 15px;font-weight:700;font-size:clamp(14px,2.4vw,17px);min-height:48px}
+.screen li a:hover{background:rgba(255,210,63,.22)}
+.screen li b{color:var(--yellow);font-size:.82em;white-space:nowrap}
+.screen .glow{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);pointer-events:none}
+.base{height:20px;margin:0 -34px;background:linear-gradient(#4a5058,#2b2f36);border-radius:4px 4px 18px 18px;position:relative}
+.base::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:7px;background:#1c1f24;border-radius:0 0 10px 10px}
+.laptop-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;
+  text-shadow:0 2px 12px rgba(20,70,10,.75);background:rgba(30,80,20,.28);padding:8px 16px;border-radius:999px;backdrop-filter:blur(4px)}
+@media(max-width:760px){
+  .works-intro{min-height:92svh}
+  .laptop-wrap{inset-inline:0;margin:auto;bottom:74px}
+  .base{margin:0 -16px}
+}
+
+/* ---------- folder tabs ---------- */
+.tabs{position:sticky;top:63px;z-index:40;display:flex;align-items:flex-end;padding:14px clamp(8px,3vw,40px) 0;background:var(--cream)}
+.tab{flex:1 1 0;text-decoration:none;font-weight:700;font-size:clamp(12.5px,2.2vw,19px);padding:16px 14px 15px;min-height:52px;
+  clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 100%,0 100%);margin-inline-start:-14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:filter .2s,transform .2s;position:relative}
+.tab:first-child{margin-inline-start:0}
+.tab:hover{filter:brightness(1.07)}
+.tab.t1{background:var(--deep);color:var(--cream)}
+.tab.t2{background:var(--panel-blue);color:var(--ink)}
+.tab.t3{background:var(--panel-green);color:var(--ink)}
+.tab.t4{background:var(--burgundy);color:var(--cream);flex:.85 1 0}
+.tab.active{transform:translateY(-5px);filter:brightness(1.1)}
+@media(max-width:640px){.tabs{top:63px;padding-inline:2px}.tab{clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 100%,0 100%);margin-inline-start:-8px;padding:10px 10px 9px;font-size:12px;white-space:normal;line-height:1.2;display:flex;align-items:center;justify-content:center}}
+
+/* ---------- project panels ---------- */
+.project{padding:clamp(34px,6vh,64px) clamp(16px,4.5vw,60px) clamp(48px,8vh,84px);scroll-margin-top:142px}
+.project.p1{background:var(--deep);color:var(--cream)}
+.project.p2{background:var(--panel-blue);color:var(--ink)}
+.project.p3{background:var(--panel-green);color:var(--ink)}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.project h3{margin:0;font-size:clamp(46px,8.5vw,104px);font-weight:800;letter-spacing:-.03em;line-height:.98}
+html[dir="rtl"] .project h3{letter-spacing:0}
+.p-sub{margin:12px 0 0;font-size:clamp(19px,3vw,30px);font-weight:500;opacity:.88;max-width:26ch}
+.meta{display:grid;grid-template-columns:auto auto;gap:7px 26px;font-size:clamp(13px,1.7vw,16px);text-transform:uppercase;letter-spacing:.06em;padding-top:14px}
+.meta dt{opacity:.65;font-weight:600}
+.meta dd{margin:0;font-weight:700}
+.marquee{overflow:hidden;margin:30px calc(-1 * clamp(16px,4.5vw,60px)) 0;padding:10px 0;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:inline-block;animation:mq 26s linear infinite;font-weight:700;letter-spacing:.14em;font-size:14.5px;text-transform:uppercase;opacity:.85}
+@keyframes mq{to{transform:translateX(-50%)}}
+.p-rule{border:0;border-top:2px dashed currentColor;opacity:.4;margin:8px 0 34px}
+.p-grid{display:grid;grid-template-columns:minmax(250px,4fr) 8fr;gap:clamp(22px,3.5vw,48px);align-items:start}
+.p-desc{font-size:clamp(16px,2vw,19px);line-height:1.55;font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin:0}
+html[dir="rtl"] .p-desc{text-transform:none;letter-spacing:0;line-height:1.8}
+.p-points{list-style:none;margin:22px 0;padding:20px 0 0;border-top:2px dashed currentColor}
+.p-points li{position:relative;padding-inline-start:22px;margin-bottom:15px;font-size:16.5px;line-height:1.5}
+.p-points li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.75}
+.p-cta{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  padding:13px 4px;border-bottom:3px solid currentColor;min-height:48px}
+.p-cta:hover{color:var(--yellow)}
+.p2 .p-cta:hover,.p3 .p-cta:hover{color:var(--burgundy)}
+.visuals{display:grid;grid-template-columns:1.9fr 1fr;gap:16px}
+.visual{border-radius:16px;overflow:hidden;position:relative;box-shadow:0 16px 38px rgba(20,50,10,.28);background:#fff;color:var(--ink)}
+.visual.side{display:grid;gap:16px;background:none;box-shadow:none;overflow:visible}
+.mini{border-radius:16px;overflow:hidden;box-shadow:0 14px 32px rgba(20,50,10,.25);background:#fff;color:var(--ink);padding:18px;min-height:150px}
+@media(max-width:900px){.p-grid{grid-template-columns:1fr}.visuals{grid-template-columns:1fr}.visual.side{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.visual.side{grid-template-columns:1fr}.meta{padding-top:0}}
+
+/* mockups */
+.mock{font-size:13px}
+.mock .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f3f0e2;border-bottom:1px solid #e3ddc8;font-weight:700;color:#5b6b45}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57;display:block}
+.mock .bar i:nth-child(2){background:#febc2e}.mock .bar i:nth-child(3){background:#28c840}
+.mock .bar span{margin-inline-start:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erp-body{display:grid;grid-template-columns:104px 1fr;min-height:300px}
+.erp-side{background:#22400a;color:#e9f5d8;padding:16px 12px;display:grid;gap:9px;align-content:start;font-weight:600}
+.erp-side b{color:var(--yellow);font-size:15px;margin-bottom:6px}
+.erp-side span{opacity:.85;padding:6px 8px;border-radius:8px}
+.erp-side span.on{background:rgba(255,255,255,.16);opacity:1}
+.erp-main{padding:16px;background:#fbfaf3}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #e7e2cd;border-radius:12px;padding:12px}
+.kpi small{display:block;color:#7a8663;font-weight:700;margin-bottom:5px}
+.kpi b{font-size:19px}
+.kpi em{font-style:normal;color:#1d9d55;font-weight:800;font-size:12px}
+.chart{background:#fff;border:1px solid #e7e2cd;border-radius:12px;padding:14px}
+.chart h5{margin:0 0 10px;font-size:13px;color:#5b6b45}
+.rows{margin-top:12px;display:grid;gap:8px}
+.rows div{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e7e2cd;border-radius:10px;padding:9px 12px;font-weight:600}
+.rows .tag{background:#e7f6df;color:#2c6e12;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.rows .tag.warn{background:#fff1cf;color:#8a6100}
+.mini h4{margin:0 0 12px;font-size:16px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:6px 13px;font-weight:800;font-size:13px;background:var(--cream)}
+.chip.on{background:var(--ink);color:var(--cream)}
+.mini p{margin:12px 0 0;line-height:1.55;color:#43551f}
+.chat{background:#e7dfd3;padding:18px 14px;display:grid;gap:10px;min-height:340px;align-content:start}
+.bubble{max-width:82%;padding:11px 14px;border-radius:14px;line-height:1.55;font-size:14.5px;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.bubble.in{background:#fff;justify-self:start;border-start-start-radius:4px}
+.bubble.out{background:#d9fdd3;justify-self:end;border-start-end-radius:4px}
+.bubble .time{display:block;text-align:end;font-size:11px;color:#7c8a72;margin-top:4px}
+.booking{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);justify-self:stretch}
+.booking b{color:#128c4b}
+.booking div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e0dccb;font-weight:600}
+.booking div:last-child{border:0}
+.flow{display:grid;gap:0;justify-items:center;text-align:center;font-weight:800}
+.flow .node{border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px;background:var(--cream);width:100%}
+.flow .node.hot{background:var(--yellow)}
+.flow .wire{width:3px;height:22px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 10px)}
+.sheet{width:100%;border-collapse:collapse;font-size:13px}
+.sheet th{background:#e7f6df;text-align:start;padding:8px;border:1px solid #d8e4c8}
+.sheet td{padding:8px;border:1px solid #e4e0cd;font-weight:600}
+.site-hero{padding:30px 26px;background:linear-gradient(135deg,#0f5e63,#128c7e);color:#fff;min-height:210px}
+.site-hero small{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bff3e4}
+.site-hero h4{margin:10px 0 8px;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+.site-hero p{margin:0;opacity:.92;line-height:1.55;max-width:42ch}
+.site-hero .book{display:inline-block;margin-top:16px;background:var(--yellow);color:var(--ink);font-weight:800;padding:11px 20px;border-radius:999px}
+.site-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:#fbfaf3}
+.site-cards div{background:#fff;border:1px solid #e7e2cd;border-radius:12px;padding:14px;font-weight:700;line-height:1.45}
+.site-cards b{display:block;font-size:19px;margin-bottom:4px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.products div{border:1px solid #e7e2cd;border-radius:12px;padding:12px;font-weight:700;background:#fbfaf3}
+.products .ph{height:52px;border-radius:8px;margin-bottom:9px}
+.products small{color:#128c4b;font-weight:800}
+@media(max-width:560px){.erp-body{grid-template-columns:82px 1fr}.site-cards{grid-template-columns:1fr}}
+
+/* view cursor */
+#viewCursor{position:fixed;z-index:80;width:86px;height:86px;border-radius:50%;background:rgba(255,251,233,.92);color:var(--ink);
+  display:grid;place-items:center;font-weight:700;pointer-events:none;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:opacity .2s,transform .25s;
+  box-shadow:0 10px 30px rgba(20,50,10,.3);backdrop-filter:blur(3px)}
+#viewCursor.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header id="siteHeader">
+  <a class="brand" href="#top" aria-label="Mohamed Ali">
+    <img src="img/1.webp" alt="" />
+    <span class="name">Mohamed Ali</span>
+  </a>
+  <nav>
+    <a href="#work" data-nav="work" data-i18n="navWork">Work</a>
+    <a href="#about" data-nav="about" data-i18n="navAbout">About</a>
+    <a href="#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    <button class="lang-btn" id="langBtn" type="button">عربي</button>
+  </nav>
+</header>
+
+<section class="hero" id="top" data-section="top">
+  <img class="bg" id="heroBg" src="img/1.webp" alt="Illustration of Mohamed relaxing on a green hill by the sea, laptop and kitten beside him" />
+  <div class="shade"></div>
+  <div class="hero-copy">
+    <span class="avail"><span class="dot"></span><span data-i18n="avail">Available for freelance work</span></span>
+    <h1 data-i18n="heroName">Mohamed<br />Ali</h1>
+    <p class="role" data-i18n="heroRole">AI automation &amp; web developer from Egypt. I build WhatsApp bots, business websites, and factory systems that save you hours every day.</p>
+    <div class="cta-row">
+      <a class="btn btn-wa" href="https://wa.me/201093913935?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        <span data-i18n="ctaWhats">Chat on WhatsApp</span>
+      </a>
+      <a class="btn btn-ghost" href="#work"><span data-i18n="ctaWork">See my work</span><span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#work">SCROLL ↓</a>
+</section>
+
+<section class="works-intro" id="work" data-section="work">
+  <img class="bg" src="img/2.webp" alt="" />
+  <h2 data-i18n="selectedWorks">Selected<br />Works</h2>
+  <div class="laptop-wrap">
+    <div class="laptop" id="laptop" role="button" tabindex="0" aria-label="Open the laptop to see projects">
+      <div class="lid">
+        <div class="screen">
+          <div class="osbar"><i></i><i></i><i></i><span>mohamed@portfolio: ~/work</span></div>
+          <ul>
+            <li><a href="#erp"><span data-i18n="lap1">Garment Factory ERP</span><b>01 ↗</b></a></li>
+            <li><a href="#bots"><span data-i18n="lap2">WhatsApp Booking Bots</span><b>02 ↗</b></a></li>
+            <li><a href="#sites"><span data-i18n="lap3">Websites &amp; Stores</span><b>03 ↗</b></a></li>
+          </ul>
+          <div class="glow"></div>
+        </div>
+      </div>
+      <div class="base"></div>
+    </div>
+  </div>
+  <p class="laptop-hint" data-i18n="laptopHint">Scroll, or tap the laptop, to open it →</p>
+</section>
+
+<div class="tabs" role="navigation" aria-label="Projects">
+  <a class="tab t1" href="#erp" data-tab="erp">01 · <span data-i18n="tab1">Garment ERP</span></a>
+  <a class="tab t2" href="#bots" data-tab="bots">02 · <span data-i18n="tab2">WhatsApp Bots</span></a>
+  <a class="tab t3" href="#sites" data-tab="sites">03 · <span data-i18n="tab3">Websites</span></a>
+  <a class="tab t4" href="#contact"><span data-i18n="tab4">Start a project</span> ↗</a>
+</div>
+
+<!-- 01 ERP -->
+<section class="project p1" id="erp" data-section="work">
+  <div class="p-head rv">
+    <div>
+      <h3 data-i18n="erpTitle">Garment ERP</h3>
+      <p class="p-sub" data-i18n="erpSub">A whole factory, run from one Arabic dashboard</p>
+    </div>
+    <dl class="meta">
+      <dt data-i18n="mDiscipline">Discipline</dt><dd data-i18n="erpDisc">Full-stack system</dd>
+      <dt data-i18n="mPlatform">Platform</dt><dd data-i18n="erpPlat">Web app · Arabic-first RTL</dd>
+      <dt data-i18n="mStatus">Status</dt><dd data-i18n="erpStatus">Live · demo available</dd>
+    </dl>
+  </div>
+  <div class="marquee" aria-hidden="true"><span class="track">Production · Inventory · Sales · Reports · Roles &amp; permissions · Alerts · PDF / Excel export · E-invoicing ready ·&nbsp;Production · Inventory · Sales · Reports · Roles &amp; permissions · Alerts · PDF / Excel export · E-invoicing ready ·&nbsp;</span></div>
+  <hr class="p-rule" />
+  <div class="p-grid">
+    <div class="rv">
+      <p class="p-desc" data-i18n="erpDesc">I work inside a ready-made garments factory, so I built the system I wished we had: orders, stock, production and sales in one place, in Arabic, with every number one tap away.</p>
+      <ul class="p-points">
+        <li data-i18n="erpP1">Full Arabic RTL interface with an English toggle</li>
+        <li data-i18n="erpP2">Roles, permissions and an audit trail for every action</li>
+        <li data-i18n="erpP3">Reports, alerts, and PDF / Excel export built in</li>
+        <li data-i18n="erpP4">Multi-company, with a read-only demo anyone can try</li>
+      </ul>
+      <a class="p-cta" href="https://garment-erp-ten.vercel.app" target="_blank" rel="noopener"><span data-i18n="erpCta">Try the live demo</span><span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="visuals rv">
+      <a class="visual mock" href="https://garment-erp-ten.vercel.app" target="_blank" rel="noopener" data-view>
+        <div class="bar"><i></i><i></i><i></i><span>garment-erp · لوحة التحكم</span></div>
+        <div class="erp-body" dir="rtl">
+          <div class="erp-side"><b>نظام المصنع</b><span class="on">لوحة التحكم</span><span>الطلبات</span><span>الإنتاج</span><span>المخزون</span><span>المبيعات</span><span>التقارير</span></div>
+          <div class="erp-main">
+            <div class="kpis">
+              <div class="kpi"><small>طلبات اليوم</small><b>•••</b> <em>▲</em></div>
+              <div class="kpi"><small>قيد الإنتاج</small><b>•••</b> <em>▲</em></div>
+              <div class="kpi"><small>تنبيهات المخزون</small><b>•••</b></div>
+            </div>
+            <div class="chart">
+              <h5>الإنتاج الأسبوعي</h5>
+              <svg viewBox="0 0 320 90" width="100%" height="84" aria-hidden="true">
+                <path d="M0,74 C40,70 60,52 95,56 C130,60 150,34 190,38 C230,42 255,18 320,12 L320,90 L0,90 Z" fill="rgba(120,90,220,.18)"/>
+                <path d="M0,74 C40,70 60,52 95,56 C130,60 150,34 190,38 C230,42 255,18 320,12" fill="none" stroke="#785add" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="190" cy="38" r="5" fill="#785add"/>
+              </svg>
+            </div>
+            <div class="rows">
+              <div><span>أمر إنتاج — تيشيرت قطن</span><span class="tag">قيد التنفيذ</span></div>
+              <div><span>فاتورة مبيعات جديدة</span><span class="tag">مكتملة</span></div>
+              <div><span>خامة قربت تخلص</span><span class="tag warn">تنبيه</span></div>
+            </div>
+          </div>
+        </div>
+      </a>
+      <div class="visual side">
+        <div class="mini">
+          <h4 data-i18n="erpMini1T">Arabic first, not translated</h4>
+          <div class="chiprow"><span class="chip on">العربية RTL</span><span class="chip">English</span><span class="chip">جنيه EGP</span></div>
+          <p data-i18n="erpMini1P">Designed right-to-left from the first screen, so factory staff actually use it.</p>
+        </div>
+        <div class="mini">
+          <h4 data-i18n="erpMini2T">Safe by design</h4>
+          <div class="chiprow"><span class="chip">Roles</span><span class="chip">Audit log</span><span class="chip">Backups</span></div>
+          <p data-i18n="erpMini2P">Security-reviewed: protected uploads, CSRF defence, and masked secrets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 Bots -->
+<section class="project p2" id="bots" data-section="work">
+  <div class="p-head rv">
+    <div>
+      <h3 data-i18n="botTitle">WhatsApp Bots</h3>
+      <p class="p-sub" data-i18n="botSub">Your shop replies, books and sells — even at 2 a.m.</p>
+    </div>
+    <dl class="meta">
+      <dt data-i18n="mDiscipline2">Discipline</dt><dd data-i18n="botDisc">AI automation</dd>
+      <dt data-i18n="mPlatform2">Platform</dt><dd data-i18n="botPlat">WhatsApp · n8n / Make</dd>
+      <dt data-i18n="mPrice">Price</dt><dd data-i18n="botPrice">From 2,500 EGP</dd>
+    </dl>
+  </div>
+  <div class="marquee" aria-hidden="true"><span class="track">Auto-reply · Booking · Order intake · Google Sheets · Reminders · Arabic &amp; English ·&nbsp;Auto-reply · Booking · Order intake · Google Sheets · Reminders · Arabic &amp; English ·&nbsp;</span></div>
+  <hr class="p-rule" />
+  <div class="p-grid">
+    <div class="rv">
+      <p class="p-desc" data-i18n="botDesc">Clinics, restaurants and shops lose customers to slow replies. My bot answers instantly, takes the booking or order, and writes it into a sheet you already know how to read.</p>
+      <ul class="p-points">
+        <li data-i18n="botP1">Instant replies to prices, hours and location questions</li>
+        <li data-i18n="botP2">Bookings and orders land in Google Sheets automatically</li>
+        <li data-i18n="botP3">Speaks your customers' Arabic, dialect included</li>
+        <li data-i18n="botP4">Delivered in about 5 days, with 2 revisions</li>
+      </ul>
+      <a class="p-cta" href="https://wa.me/201093913935?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D9%88%D8%AA%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D9%84%D9%84%D8%AD%D8%AC%D8%B2%20%D9%88%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA" target="_blank" rel="noopener"><span data-i18n="botCta">Order your bot</span><span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="visuals rv">
+      <div class="visual mock" data-view>
+        <div class="bar"><i></i><i></i><i></i><span data-i18n="chatBar">WhatsApp · clinic bot</span></div>
+        <div class="chat" dir="rtl">
+          <div class="bubble in">السلام عليكم، عايز أحجز كشف بكرة 🙏<span class="time">9:41 م</span></div>
+          <div class="bubble out">وعليكم السلام! أهلاً بيك 👋 المواعيد المتاحة بكرة: 5:00، 6:30، 8:00 مساءً. تحب أنهي معاد؟<span class="time">9:41 م ✓✓</span></div>
+          <div class="bubble in">6:30 تمام<span class="time">9:42 م</span></div>
+          <div class="booking">
+            <b>✅ تم تأكيد الحجز</b>
+            <div><span>المعاد</span><span>بكرة 6:30 مساءً</span></div>
+            <div><span>الكشف</span><span>عيادة العظام</span></div>
+            <div><span>التذكير</span><span>قبل المعاد بساعتين</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="visual side">
+        <div class="mini">
+          <h4 data-i18n="botMini1T">How it flows</h4>
+          <div class="flow" dir="ltr">
+            <div class="node">💬 WhatsApp message</div><div class="wire"></div>
+            <div class="node hot">⚙️ n8n automation</div><div class="wire"></div>
+            <div class="node">📋 Google Sheet + reply</div>
+          </div>
+        </div>
+        <div class="mini">
+          <h4 data-i18n="botMini2T">Every booking, in one sheet</h4>
+          <table class="sheet" dir="rtl">
+            <tr><th>الاسم</th><th>المعاد</th><th>الحالة</th></tr>
+            <tr><td>أحمد</td><td>6:30 م</td><td>مؤكد ✅</td></tr>
+            <tr><td>سارة</td><td>8:00 م</td><td>مؤكد ✅</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Sites -->
+<section class="project p3" id="sites" data-section="work">
+  <div class="p-head rv">
+    <div>
+      <h3 data-i18n="siteTitle">Websites &amp; Stores</h3>
+      <p class="p-sub" data-i18n="siteSub">A fast, Arabic-first home for your business</p>
+    </div>
+    <dl class="meta">
+      <dt data-i18n="mDiscipline3">Discipline</dt><dd data-i18n="siteDisc">Web design &amp; build</dd>
+      <dt data-i18n="mPlatform3">Platform</dt><dd data-i18n="sitePlat">Responsive · RTL · SEO-ready</dd>
+      <dt data-i18n="mPrice2">Price</dt><dd data-i18n="sitePrice">From 1,500 EGP</dd>
+    </dl>
+  </div>
+  <div class="marquee" aria-hidden="true"><span class="track">Clinics · Shops · Restaurants · Landing pages · Online stores · WhatsApp ordering ·&nbsp;Clinics · Shops · Restaurants · Landing pages · Online stores · WhatsApp ordering ·&nbsp;</span></div>
+  <hr class="p-rule" />
+  <div class="p-grid">
+    <div class="rv">
+      <p class="p-desc" data-i18n="siteDesc">From a clinic site with online booking to a full store setup — clean design, quick loading, and a WhatsApp button always one thumb away.</p>
+      <ul class="p-points">
+        <li data-i18n="siteP1">Mobile-first design your customers open in seconds</li>
+        <li data-i18n="siteP2">Arabic RTL with English when you need it</li>
+        <li data-i18n="siteP3">Booking and ordering wired straight to WhatsApp</li>
+        <li data-i18n="siteP4">Store setup from 1,500 EGP · website from 2,500 EGP</li>
+      </ul>
+      <a class="p-cta" href="https://wa.me/201093913935?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%84%D9%84%D8%A8%D9%8A%D8%B2%D9%86%D8%B3%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%8A" target="_blank" rel="noopener"><span data-i18n="siteCta">Start your site</span><span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="visuals rv">
+      <div class="visual mock" data-view>
+        <div class="bar"><i></i><i></i><i></i><span data-i18n="siteBar">clinic-website · demo</span></div>
+        <div class="site-hero" dir="rtl">
+          <small>مركز العظام التخصصي</small>
+          <h4>احجز كشفك في أقل من دقيقة</h4>
+          <p>استشاريون متخصصون، أحدث الأجهزة، ومواعيد تناسب يومك — من غير انتظار طويل.</p>
+          <span class="book">احجز موعدك الآن</span>
+        </div>
+        <div class="site-cards" dir="rtl">
+          <div><b>🦴</b>جراحات العظام والمفاصل</div>
+          <div><b>🩻</b>أشعة وتشخيص دقيق</div>
+          <div><b>💪</b>علاج طبيعي وتأهيل</div>
+        </div>
+      </div>
+      <div class="visual side">
+        <div class="mini">
+          <h4 data-i18n="siteMini1T">Store ready to sell</h4>
+          <div class="products">
+            <div><div class="ph" style="background:linear-gradient(135deg,#ffd23f,#ff8a3d)"></div><span data-i18n="prod1">Product one</span><br /><small data-i18n="prodPrice">Order on WhatsApp</small></div>
+            <div><div class="ph" style="background:linear-gradient(135deg,#a9d9ec,#1b8fe6)"></div><span data-i18n="prod2">Product two</span><br /><small data-i18n="prodPrice2">Order on WhatsApp</small></div>
+          </div>
+        </div>
+        <div class="mini">
+          <h4 data-i18n="siteMini2T">Built to be found</h4>
+          <div class="chiprow"><span class="chip">SEO</span><span class="chip">Fast loading</span><span class="chip">Maps</span><span class="chip">Reviews</span></div>
+          <p data-i18n="siteMini2P">So the customer searching near you finds you first.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+/* ---------- about / sky ---------- */
+.sky-sec{position:relative;padding:clamp(70px,12vh,130px) clamp(14px,4vw,54px) 0;overflow:hidden;background:var(--sky);scroll-margin-top:142px}
+.sky-sec .skybg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.sky-sec>*{position:relative;z-index:2}
+.about-card{background:var(--cream);border-radius:26px;box-shadow:var(--shadow);max-width:1240px;margin:0 auto;
+  padding:clamp(34px,6vw,70px) clamp(20px,5vw,64px) clamp(30px,5vw,54px);position:relative}
+.tape{position:absolute;width:130px;height:34px;top:-16px;opacity:.85;border-radius:3px}
+.tape.a{inset-inline-start:6%;background:rgba(255,170,150,.75);transform:rotate(-5deg)}
+.tape.b{inset-inline-end:6%;background:rgba(180,220,60,.8);transform:rotate(6deg)}
+.about-card h2{margin:0;text-align:center;font-size:clamp(40px,7.5vw,88px);font-weight:800;letter-spacing:-.03em;line-height:1.02;color:var(--ink)}
+html[dir="rtl"] .about-card h2{letter-spacing:0;line-height:1.2}
+.about-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(20px,3.5vw,44px);margin-top:clamp(26px,5vh,48px);align-items:center}
+.about-grid p{font-size:clamp(16.5px,2vw,20px);line-height:1.65;margin:0;color:#3d5718}
+.about-grid p b{color:var(--ink)}
+.keyring-zone{background:
+  linear-gradient(rgba(44,74,13,.13) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(44,74,13,.13) 1px,transparent 1px);
+  background-size:26px 26px;border-radius:18px;min-height:430px;position:relative;cursor:pointer}
+.keyring{position:absolute;inset:0}
+.heart{position:absolute;top:6px;left:50%;transform:translateX(-50%) rotate(-4deg);width:118px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))}
+.charm{position:absolute;font-weight:900;border:3px solid #1c1c1c;border-radius:999px;padding:9px 17px;font-size:17px;color:#1c1c1c;
+  box-shadow:0 6px 0 rgba(0,0,0,.85);transform-origin:50% -46px;animation:sway 4.6s ease-in-out infinite;white-space:nowrap}
+.charm::before{content:"";position:absolute;left:50%;top:-48px;width:4px;height:46px;transform:translateX(-50%);
+  background:repeating-linear-gradient(#c9971c 0 6px,transparent 6px 11px);border-radius:2px}
+@keyframes sway{50%{rotate:3.5deg}}
+.keyring.shake .charm{animation:shakeIt .9s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shakeIt{15%{rotate:16deg}35%{rotate:-13deg}55%{rotate:9deg}75%{rotate:-5deg}90%{rotate:2deg}}
+.c1{top:138px;left:4%;background:#a9d9ec;rotate:-9deg}
+.c2{top:128px;right:5%;background:var(--yellow);rotate:8deg;animation-delay:.5s}
+.c3{top:212px;left:12%;background:#ffb3d1;rotate:6deg;animation-delay:1s}
+.c4{top:222px;right:11%;background:#abd08f;rotate:-7deg;animation-delay:.25s}
+.c5{top:300px;left:22%;background:#c9b8ff;rotate:-5deg;animation-delay:.75s}
+.c6{top:306px;right:20%;background:#ffb27a;rotate:7deg;animation-delay:1.25s}
+.shake-hint{text-align:center;font-family:"Caveat",cursive;font-size:27px;color:var(--ink2);margin:14px 0 0}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.keyring-zone{min-height:400px;order:-1}}
+/* services */
+.services{max-width:1240px;margin:clamp(34px,6vh,60px) auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:rgba(255,251,233,.96);border:3px solid var(--ink);border-radius:22px;padding:26px;box-shadow:0 10px 0 rgba(44,74,13,.85);transition:transform .2s}
+.svc:hover{transform:translateY(-5px) rotate(-.6deg)}
+.svc .ic{font-size:34px;line-height:1}
+.svc h3{margin:14px 0 8px;font-size:23px}
+.svc p{margin:0 0 16px;line-height:1.6;color:#43551f}
+.svc .price{font-weight:900;font-size:21px}
+.svc .price small{font-weight:600;color:#6b7d4c;font-size:14px}
+.svc a{display:inline-block;margin-top:14px;font-weight:800;color:var(--burgundy);text-decoration:none;border-bottom:3px solid var(--burgundy);padding:8px 2px;min-height:40px}
+@media(max-width:900px){.services{grid-template-columns:1fr}}
+/* contact */
+.contact{max-width:1240px;margin:clamp(44px,8vh,80px) auto 0;padding-bottom:clamp(60px,10vh,110px);scroll-margin-top:142px}
+.contact-card{background:rgba(255,251,233,.14);border:1.5px solid rgba(255,255,255,.65);border-radius:28px;backdrop-filter:blur(9px);
+  padding:clamp(30px,5.5vw,60px);color:#fff;box-shadow:0 24px 60px rgba(10,70,140,.3)}
+.contact-card h2{margin:0;font-size:clamp(40px,7vw,80px);font-weight:900;letter-spacing:-.02em;line-height:1.02;text-shadow:0 4px 26px rgba(10,80,160,.45)}
+html[dir="rtl"] .contact-card h2{letter-spacing:0}
+.contact-card .lede{font-size:clamp(16.5px,2.2vw,20px);line-height:1.65;max-width:56ch;margin:16px 0 30px;text-shadow:0 2px 12px rgba(10,80,160,.5)}
+.c-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,52px);align-items:start}
+.c-form{display:grid;gap:14px}
+.c-form label{font-weight:800;font-size:14.5px;letter-spacing:.04em;text-shadow:0 1px 8px rgba(10,80,160,.5)}
+.c-form input,.c-form select,.c-form textarea{width:100%;margin-top:7px;border:2.5px solid rgba(255,255,255,.85);border-radius:14px;
+  background:rgba(255,251,233,.96);color:var(--ink);padding:14px 16px;font:inherit;font-size:16px;min-height:52px}
+.c-form textarea{min-height:104px;resize:vertical}
+.c-form input:focus,.c-form select:focus,.c-form textarea:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.c-form button{justify-self:start}
+.c-direct{display:grid;gap:14px}
+.c-direct a{display:flex;align-items:center;gap:14px;background:rgba(255,251,233,.96);color:var(--ink);text-decoration:none;font-weight:800;
+  border-radius:18px;padding:18px 20px;border:2.5px solid var(--ink);box-shadow:0 7px 0 rgba(44,74,13,.8);min-height:64px;transition:transform .18s}
+.c-direct a:hover{transform:translateY(-3px) rotate(-.5deg)}
+.c-direct .ic{font-size:26px}
+.c-direct small{display:block;font-weight:600;color:#6b7d4c;margin-top:2px;word-break:break-all}
+@media(max-width:900px){.c-grid{grid-template-columns:1fr}}
+.sky-pill{max-width:760px;margin:0 auto clamp(44px,8vh,80px);text-align:center;color:#fff;font-weight:800;letter-spacing:.42em;
+  font-size:clamp(13px,2.4vw,17px);border:1.5px solid rgba(255,255,255,.7);border-radius:22px;padding:30px 20px;
+  background:rgba(255,255,255,.13);backdrop-filter:blur(8px);text-shadow:0 2px 14px rgba(10,80,160,.55)}
+footer{position:relative;z-index:2;text-align:center;color:#fff;padding:0 16px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font-weight:600;text-shadow:0 2px 12px rgba(10,80,160,.6)}
+</style>
+
+<section class="sky-sec" id="about" data-section="about">
+  <img class="skybg" src="img/3.webp" alt="" />
+  <div class="about-card rv">
+    <span class="tape a"></span><span class="tape b"></span>
+    <h2 data-i18n="aboutTitle">a peek inside my toolbox</h2>
+    <div class="about-grid">
+      <p data-i18n="aboutLeft"><b>Factory floor by day, systems builder by night.</b> I work inside a garments factory in Egypt, so I know exactly where small businesses lose time — and I build the tools that give it back.</p>
+      <div>
+        <div class="keyring-zone" id="keyringZone" role="button" tabindex="0" aria-label="Shake the keyring">
+          <div class="keyring" id="keyring">
+            <svg class="heart" viewBox="0 0 120 110" aria-hidden="true">
+              <path d="M60 100 C20 70 8 46 16 28 C23 12 46 8 60 26 C74 8 97 12 104 28 C112 46 100 70 60 100Z" fill="none" stroke="#e33b2e" stroke-width="11" stroke-linejoin="round"/>
+              <rect x="86" y="52" width="12" height="34" rx="6" transform="rotate(24 92 69)" fill="#cfd6dd" stroke="#8b95a1" stroke-width="2"/>
+            </svg>
+            <span class="charm c1">n8n ⚙️</span>
+            <span class="charm c2">WhatsApp 💬</span>
+            <span class="charm c3">React ⚛️</span>
+            <span class="charm c4">ERP 🏭</span>
+            <span class="charm c5">AI 🤖</span>
+            <span class="charm c6">عربي RTL</span>
+          </div>
+        </div>
+        <p class="shake-hint" data-i18n="shakeHint">give the keyring a shake</p>
+      </div>
+      <p data-i18n="aboutRight">From a WhatsApp bot that books your customers to a full factory system — <b>one person, end to end</b>, in Arabic first. No agency layers, no waiting weeks for a reply.</p>
+    </div>
+  </div>
+
+  <div class="services">
+    <article class="svc rv">
+      <div class="ic">💬</div>
+      <h3 data-i18n="svc1T">WhatsApp Bot</h3>
+      <p data-i18n="svc1P">Auto-reply, booking and order intake into a sheet. Delivered in about 5 days.</p>
+      <div class="price">2,500 <small data-i18n="egp1">EGP · setup</small></div>
+      <a href="#contact" data-service="bot" data-i18n="svcCta1">Order now →</a>
+    </article>
+    <article class="svc rv">
+      <div class="ic">🌐</div>
+      <h3 data-i18n="svc2T">Business Website</h3>
+      <p data-i18n="svc2P">A fast Arabic-first site with WhatsApp booking. Delivered in about 4 days.</p>
+      <div class="price">2,500 <small data-i18n="egp2">EGP · one-time</small></div>
+      <a href="#contact" data-service="site" data-i18n="svcCta2">Order now →</a>
+    </article>
+    <article class="svc rv">
+      <div class="ic">🛍️</div>
+      <h3 data-i18n="svc3T">Store Setup</h3>
+      <p data-i18n="svc3P">Your online store set up and ready to take orders. Delivered in about 3 days.</p>
+      <div class="price">1,500 <small data-i18n="egp3">EGP · one-time</small></div>
+      <a href="#contact" data-service="store" data-i18n="svcCta3">Order now →</a>
+    </article>
+  </div>
+
+  <section class="contact" id="contact" data-section="contact">
+    <div class="contact-card rv">
+      <h2 data-i18n="contactTitle">Let's build yours.</h2>
+      <p class="lede" data-i18n="contactLede">Tell me what eats your time every day — replies, bookings, orders, paperwork — and I'll tell you honestly what it takes to automate it. Payment by Vodafone Cash, InstaPay or bank transfer.</p>
+      <div class="c-grid">
+        <form class="c-form" id="waForm">
+          <label><span data-i18n="fName">Your name</span>
+            <input id="fName" type="text" autocomplete="name" data-i18n-ph="fNamePh" placeholder="e.g. Ahmed — clinic owner" /></label>
+          <label><span data-i18n="fType">What do you need?</span>
+            <select id="fType">
+              <option value="bot" data-i18n="optBot">WhatsApp bot (booking / orders)</option>
+              <option value="site" data-i18n="optSite">Business website</option>
+              <option value="store" data-i18n="optStore">Online store setup</option>
+              <option value="erp" data-i18n="optErp">Factory / business system (ERP)</option>
+              <option value="other" data-i18n="optOther">Something else</option>
+            </select></label>
+          <label><span data-i18n="fMsg">Tell me about it</span>
+            <textarea id="fMsg" data-i18n-ph="fMsgPh" placeholder="I run a clinic and we miss bookings after hours…"></textarea></label>
+          <button class="btn btn-wa" type="submit"><span data-i18n="fSend">Send via WhatsApp</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="c-direct">
+          <a href="https://wa.me/201093913935" target="_blank" rel="noopener"><span class="ic">💬</span><span>WhatsApp<small dir="ltr">+20 109 391 3935</small></span></a>
+          <a href="mailto:ben3li01099@gmail.com"><span class="ic">✉️</span><span>Email<small>ben3li01099@gmail.com</small></span></a>
+          <a href="https://garment-erp-ten.vercel.app" target="_blank" rel="noopener"><span class="ic">🏭</span><span><span data-i18n="directDemo">Garment ERP — live demo</span><small>garment-erp-ten.vercel.app</small></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sky-pill" data-i18n="skyPill">FROM EGYPT, TO THE WORLD.</div>
+  <footer><span data-i18n="footer">© 2026 Mohamed Ali · Built with ☕ and n8n</span></footer>
+</section>
+
+<div id="viewCursor" aria-hidden="true">View</div>
+<script>
+(function(){
+"use strict";
+var AR = {
+  navWork:"أعمالي", navAbout:"عني", navContact:"تواصل",
+  avail:"متاح لشغل فريلانس",
+  heroName:"محمد<br>علي",
+  heroRole:"مطوّر أتمتة بالذكاء الاصطناعي ومواقع من مصر. ببني بوتات واتساب ومواقع للبيزنس وأنظمة مصانع توفّر عليك ساعات كل يوم.",
+  ctaWhats:"كلمني واتساب", ctaWork:"شوف شغلي",
+  selectedWorks:"أعمال<br>مختارة",
+  lap1:"نظام إدارة مصنع ملابس", lap2:"بوتات حجز واتساب", lap3:"مواقع ومتاجر",
+  laptopHint:"انزل لتحت، أو دوس على اللابتوب عشان يفتح ←",
+  tab1:"نظام المصنع", tab2:"بوتات واتساب", tab3:"مواقع", tab4:"ابدأ مشروعك",
+  mDiscipline:"المجال", mPlatform:"المنصة", mStatus:"الحالة",
+  mDiscipline2:"المجال", mPlatform2:"المنصة", mPrice:"السعر",
+  mDiscipline3:"المجال", mPlatform3:"المنصة", mPrice2:"السعر",
+  erpTitle:"نظام مصنع الملابس", erpSub:"المصنع كله بيتدير من لوحة عربي واحدة",
+  erpDisc:"نظام متكامل", erpPlat:"ويب · عربي RTL أولاً", erpStatus:"شغال لايف · فيه ديمو",
+  erpDesc:"أنا بشتغل جوه مصنع ملابس جاهزة، فعملت النظام اللي كنت أتمنى نستخدمه: طلبات ومخزون وإنتاج ومبيعات في مكان واحد، بالعربي، وكل رقم على بعد دوسة.",
+  erpP1:"واجهة عربي RTL كاملة مع زرار تحويل للإنجليزي",
+  erpP2:"صلاحيات وسجل تدقيق لكل حركة في النظام",
+  erpP3:"تقارير وتنبيهات وتصدير PDF وإكسل جاهزين",
+  erpP4:"متعدد الشركات، وفيه نسخة تجريبية للقراءة فقط",
+  erpCta:"جرّب الديمو اللايف",
+  erpMini1T:"عربي من الأساس، مش مترجم",
+  erpMini1P:"متصمم من اليمين لليسار من أول شاشة، عشان فريق المصنع يستخدمه فعلاً.",
+  erpMini2T:"آمن بالتصميم",
+  erpMini2P:"اتعمل له مراجعة أمان: حماية للرفع، دفاع CSRF، وإخفاء الأسرار.",
+  botTitle:"بوتات واتساب", botSub:"محلك بيرد وبيحجز وبيبيع — حتى الساعة 2 الفجر",
+  botDisc:"أتمتة بالذكاء الاصطناعي", botPlat:"واتساب · n8n / Make", botPrice:"يبدأ من 2,500 جنيه",
+  botDesc:"العيادات والمطاعم والمحلات بتخسر عملاء بسبب الرد البطيء. البوت بتاعي بيرد فوراً، وبياخد الحجز أو الأوردر، وبيكتبه في شيت انت عارف تقراه أصلاً.",
+  botP1:"رد فوري على الأسئلة عن الأسعار والمواعيد والمكان",
+  botP2:"الحجوزات والأوردرات بتتسجل في جوجل شيت تلقائياً",
+  botP3:"بيتكلم عربي عملائك، باللهجة كمان",
+  botP4:"التسليم في حوالي 5 أيام، مع تعديلين",
+  botCta:"اطلب البوت بتاعك",
+  chatBar:"واتساب · بوت العيادة",
+  botMini1T:"بيشتغل إزاي", botMini2T:"كل حجز في شيت واحد",
+  siteTitle:"مواقع ومتاجر", siteSub:"بيت سريع وعربي أولاً للبيزنس بتاعك",
+  siteDisc:"تصميم وبناء مواقع", sitePlat:"متجاوب · RTL · جاهز للسيو", sitePrice:"يبدأ من 1,500 جنيه",
+  siteDesc:"من موقع عيادة بحجز أونلاين لمتجر كامل جاهز للبيع — تصميم نضيف، تحميل سريع، وزرار واتساب دايماً تحت صباع العميل.",
+  siteP1:"تصميم موبايل أولاً بيفتح عند عميلك في ثواني",
+  siteP2:"عربي RTL مع إنجليزي لو محتاجه",
+  siteP3:"الحجز والأوردر مربوطين بواتساب على طول",
+  siteP4:"إعداد متجر من 1,500 جنيه · موقع من 2,500 جنيه",
+  siteCta:"ابدأ موقعك",
+  siteBar:"موقع عيادة · ديمو",
+  siteMini1T:"متجر جاهز للبيع", prod1:"منتج أول", prod2:"منتج تاني",
+  prodPrice:"اطلب واتساب", prodPrice2:"اطلب واتساب",
+  siteMini2T:"مبني عشان يتلاقى",
+  siteMini2P:"عشان العميل اللي بيدوّر جنبك يلاقيك انت الأول.",
+  aboutTitle:"نظرة جوه صندوق عدتي",
+  aboutLeft:"<b>في المصنع بالنهار، وببني أنظمة بالليل.</b> بشتغل جوه مصنع ملابس في مصر، فعارف بالظبط الشركات الصغيرة بتضيّع وقتها فين — وببني الأدوات اللي ترجّعه.",
+  shakeHint:"هزّ الميدالية كده",
+  aboutRight:"من بوت واتساب يحجز لعملائك لنظام مصنع كامل — <b>شخص واحد من الأول للآخر</b>، بالعربي أولاً. من غير طبقات وكالات، ومن غير ما تستنى أسابيع عشان رد.",
+  svc1T:"بوت واتساب", svc1P:"رد تلقائي وحجز واستقبال أوردرات في شيت. التسليم في حوالي 5 أيام.",
+  svc2T:"موقع للبيزنس", svc2P:"موقع سريع عربي أولاً مع حجز واتساب. التسليم في حوالي 4 أيام.",
+  svc3T:"إعداد متجر", svc3P:"متجرك الأونلاين جاهز يستقبل أوردرات. التسليم في حوالي 3 أيام.",
+  egp1:"جنيه · تأسيس", egp2:"جنيه · مرة واحدة", egp3:"جنيه · مرة واحدة",
+  svcCta1:"اطلب دلوقتي ←", svcCta2:"اطلب دلوقتي ←", svcCta3:"اطلب دلوقتي ←",
+  contactTitle:"يلا نبني بتاعك.",
+  contactLede:"قولّي إيه اللي بياكل وقتك كل يوم — ردود، حجوزات، أوردرات، ورق — وهقولك بصراحة محتاج إيه عشان يبقى أوتوماتيك. الدفع فودافون كاش أو إنستاباي أو تحويل بنكي.",
+  fName:"اسمك", fNamePh:"مثال: أحمد — صاحب عيادة",
+  fType:"محتاج إيه؟",
+  optBot:"بوت واتساب (حجز / أوردرات)", optSite:"موقع للبيزنس", optStore:"إعداد متجر أونلاين",
+  optErp:"نظام مصنع / شركة (ERP)", optOther:"حاجة تانية",
+  fMsg:"احكيلي عنه", fMsgPh:"عندي عيادة وبيفوتنا حجوزات بعد مواعيد الشغل…",
+  fSend:"ابعت واتساب",
+  directDemo:"نظام المصنع — ديمو لايف",
+  skyPill:"من مصر، للعالم كله.",
+  footer:"© 2026 محمد علي · اتعمل بقهوة و n8n"
+};
+var EN = {};
+document.querySelectorAll("[data-i18n]").forEach(function(el){ EN[el.getAttribute("data-i18n")] = el.innerHTML; });
+var EN_PH = {}, AR_PH = { fNamePh:AR.fNamePh, fMsgPh:AR.fMsgPh };
+document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ EN_PH[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder"); });
+
+var lang = "en";
+var langBtn = document.getElementById("langBtn");
+function setLang(next){
+  lang = next;
+  var dict = lang === "ar" ? AR : EN;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = lang === "ar" ? "محمد علي — بورتفوليو" : "Mohamed Ali — Portfolio";
+  langBtn.textContent = lang === "ar" ? "EN" : "عربي";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if(dict[k] != null) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-ph");
+    el.setAttribute("placeholder", (lang === "ar" ? AR_PH : EN_PH)[k] || "");
+  });
+}
+langBtn.addEventListener("click", function(){ setLang(lang === "ar" ? "en" : "ar"); });
+
+/* header + parallax */
+var header = document.getElementById("siteHeader");
+var heroBg = document.getElementById("heroBg");
+var ticking = false;
+function onScroll(){
+  var y = window.scrollY || 0;
+  header.classList.toggle("solid", y > window.innerHeight * 0.72);
+  if(y < window.innerHeight * 1.2) heroBg.style.transform = "translateY(" + (y * 0.22) + "px)";
+  ticking = false;
+}
+window.addEventListener("scroll", function(){
+  if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+}, {passive:true});
+onScroll();
+
+/* reveal */
+var rvIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); rvIO.unobserve(e.target); } });
+}, {threshold:0.12});
+document.querySelectorAll(".rv").forEach(function(el){ rvIO.observe(el); });
+
+/* laptop */
+var laptop = document.getElementById("laptop");
+var lapIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) laptop.classList.add("open"); });
+}, {threshold:0.4});
+lapIO.observe(laptop);
+function laptopGo(){
+  if(!laptop.classList.contains("open")){ laptop.classList.add("open"); return; }
+  document.getElementById("erp").scrollIntoView({behavior:"smooth"});
+}
+laptop.addEventListener("click", function(ev){
+  if(ev.target.closest("a")) return;
+  laptopGo();
+});
+laptop.addEventListener("keydown", function(ev){
+  if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); laptopGo(); }
+});
+
+/* scrollspy: nav + tabs */
+var navLinks = document.querySelectorAll("[data-nav]");
+var tabLinks = document.querySelectorAll("[data-tab]");
+var spyIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var sec = e.target.getAttribute("data-section");
+    navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-nav") === sec); });
+    if(e.target.id){
+      tabLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-tab") === e.target.id); });
+    }
+  });
+}, {rootMargin:"-38% 0px -52% 0px"});
+document.querySelectorAll("[data-section]").forEach(function(el){ spyIO.observe(el); });
+
+/* view cursor */
+var cursor = document.getElementById("viewCursor");
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll("[data-view]").forEach(function(el){
+    el.addEventListener("mouseenter", function(){ cursor.classList.add("show"); });
+    el.addEventListener("mouseleave", function(){ cursor.classList.remove("show"); });
+  });
+  window.addEventListener("mousemove", function(ev){
+    cursor.style.left = ev.clientX + "px";
+    cursor.style.top = ev.clientY + "px";
+  }, {passive:true});
+}
+
+/* keyring shake */
+var zone = document.getElementById("keyringZone");
+var ring = document.getElementById("keyring");
+function shake(){
+  ring.classList.remove("shake");
+  void ring.offsetWidth;
+  ring.classList.add("shake");
+  setTimeout(function(){ ring.classList.remove("shake"); }, 950);
+}
+zone.addEventListener("click", shake);
+zone.addEventListener("keydown", function(ev){
+  if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); shake(); }
+});
+
+/* service shortcuts prefill the form */
+var typeSel = document.getElementById("fType");
+document.querySelectorAll("[data-service]").forEach(function(a){
+  a.addEventListener("click", function(){ typeSel.value = a.getAttribute("data-service"); });
+});
+
+/* WhatsApp form */
+document.getElementById("waForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = document.getElementById("fName").value.trim();
+  var msg = document.getElementById("fMsg").value.trim();
+  var typeText = typeSel.options[typeSel.selectedIndex].textContent.trim();
+  var lines = lang === "ar"
+    ? ["أهلاً محمد، شفت البورتفوليو بتاعك 👋",
+       name ? "أنا " + name + "." : "",
+       "محتاج: " + typeText,
+       msg]
+    : ["Hi Mohamed, I saw your portfolio 👋",
+       name ? "I'm " + name + "." : "",
+       "I need: " + typeText,
+       msg];
+  var text = lines.filter(Boolean).join("\n");
+  window.open("https://wa.me/201093913935?text=" + encodeURIComponent(text), "_blank", "noopener");
+});
+})();
+</script>
+</body>
+</html>
